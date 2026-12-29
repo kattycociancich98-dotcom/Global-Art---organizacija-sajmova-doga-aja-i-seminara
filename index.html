@@ -1,848 +1,1680 @@
 <!DOCTYPE html>
 <html lang="hr" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global Art | Gala večere, degustacije, after work druženja i privatni eventi</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18585989171">
-</script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  gtag('config', 'AW-18585989171');
-</script>
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    },
-                    colors: {
-                        ink: '#111111',
-                        muted: '#555555',
-                        borderline: '#E5E5E5',
-                        surface: '#F9F9F9',
-                    }
-                }
-            }
+  <!-- SEO Meta Oznake -->
+  <title>Global Art — Organizacija evenata na najvišoj razini</title>
+  <meta name="description" content="Global Art — organizacija evenata na najvišoj razini. Gala večere, ekskluzivne degustacije, privatni i javni partiji, vjenčanja, seminari, after work druženja i besplatno foto/video snimanje." />
+
+  <!-- Open Graph (za WhatsApp, Instagram, Facebook) -->
+  <meta property="og:title" content="Global Art — Organizacija evenata na najvišoj razini" />
+  <meta property="og:site_name" content="Global Art — Organizacija evenata na najvišoj razini" />
+  <meta property="og:description" content="Global Art — organizacija evenata na najvišoj razini. Gala večere, degustacije, vjenčanja, tematski partiji, after work druženja i profesionalna produkcija." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://globalart.fit/" />
+
+  <!-- Twitter Card -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:title" content="Global Art — Organizacija evenata na najvišoj razini" />
+  <meta property="twitter:description" content="Global Art — organizacija evenata na najvišoj razini, gala večere, degustacije, vjenčanja, partiji i after work druženja." />
+
+  <!-- JSON-LD Strukturni Podaci za Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Global Art — Organizacija evenata na najvišoj razini",
+        "url": "https://globalart.fit/"
+      },
+      {
+        "@type": "LocalBusiness",
+        "name": "Global Art — Organizacija evenata na najvišoj razini",
+        "url": "https://globalart.fit/",
+        "telephone": "+385955235639",
+        "email": "teamglobalart@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Krivaj Sunjski 6",
+          "addressCountry": "HR"
         }
-    </script>
-    <style>
-        body {
-            background-color: #FFFFFF;
-            color: #111111;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        .gallery-card img {
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .gallery-card:hover img {
-            transform: scale(1.04);
-        }
-        #lightbox, #privacy-modal {
-            transition: opacity 0.25s ease, visibility 0.25s ease;
-        }
-        #lightbox.active, #privacy-modal.active {
-            opacity: 1;
-            visibility: visible;
-        }
-    </style>
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       DIZAJN TOKENI — TAMNI LUKSUZNI EDITORIAL
+       ========================================= */
+    :root {
+      --bg-primary: #0B0B0C;
+      --bg-secondary: #121214;
+      --bg-card: #151518;
+      --gold: #C9A96E;
+      --gold-light: #DFC492;
+      --gold-dim: rgba(201, 169, 110, 0.22);
+      --gold-glow: rgba(201, 169, 110, 0.12);
+      --text-primary: #F5F2EB;
+      --text-muted: #A6A096;
+      --text-soft: #7E786E;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================
+       NAVIGACIJA (STICKY)
+       ========================================= */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(11, 11, 12, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--gold-dim);
+      transition: background 0.3s ease;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 78px;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 0.76rem;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--gold-light);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--gold-dim);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       HERO SEKCIJA + CANVAS BOKEH + AUDIO
+       ========================================= */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--gold-dim);
+    }
+
+    .hero-bg-image {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(180deg, rgba(11, 11, 12, 0.74) 0%, rgba(11, 11, 12, 0.62) 45%, rgba(11, 11, 12, 0.96) 100%),
+        url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+      transform: scale(1.03);
+    }
+
+    #heroCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 36px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+      color: var(--text-primary);
+      margin-bottom: 26px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin-bottom: 42px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 34px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1px solid var(--gold);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #0B0B0C;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline:hover {
+      background: rgba(201, 169, 110, 0.14);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================
+       SEKCIJE OPĆENITO
+       ========================================= */
+    section {
+      padding: 100px 0;
+      border-bottom: 1px solid var(--gold-dim);
+    }
+
+    .section-alt {
+      background-color: var(--bg-secondary);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      margin-bottom: 64px;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+      color: var(--text-primary);
+    }
+
+    .section-head p {
+      max-width: 460px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* =========================================
+       GRID USLUGA (01 – 09)
+       ========================================= */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201, 169, 110, 0.52);
+    }
+
+    .service-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #0F0F12;
+      overflow: hidden;
+      border-bottom: 1px solid var(--gold-dim);
+    }
+
+    .service-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s ease;
+    }
+
+    .service-card:hover .service-media img {
+      transform: scale(1.05);
+    }
+
+    .num-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(11, 11, 12, 0.78);
+      border: 1px solid var(--gold-dim);
+      backdrop-filter: blur(6px);
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      z-index: 2;
+    }
+
+    /* Editorial SVG kutija za 03 (sir + prazna čaša + točionik BEZ piva) */
+    .editorial-svg-box {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 40%, #1C1A16 0%, #0E0E10 100%);
+      padding: 20px;
+    }
+
+    .editorial-svg-box svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+    }
+
+    .service-body {
+      padding: 24px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .service-body h3 {
+      font-size: 1.6rem;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .service-body p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       10 — BESPLATNI PAKET (ISTAKNUTA SEKCIJA)
+       ========================================= */
+    .gratis-card {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+      background: linear-gradient(135deg, #161411 0%, #101012 100%);
+      border: 1px solid rgba(201, 169, 110, 0.45);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .gratis-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: rgba(201, 169, 110, 0.12);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .gratis-card h2 {
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      margin-bottom: 16px;
+    }
+
+    .gratis-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+    }
+
+    .gratis-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      border-top: 1px solid var(--gold-dim);
+      padding-top: 20px;
+    }
+
+    .gratis-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .gratis-list li::before {
+      content: '◆';
+      color: var(--gold);
+      font-size: 0.65rem;
+    }
+
+    .gratis-media {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--gold-dim);
+      aspect-ratio: 16 / 11;
+      background: #0B0B0C;
+    }
+
+    .gratis-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* =========================================
+       O NAMA
+       ========================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .about-grid h2 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 28px;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      border-top: 1px solid var(--gold-dim);
+      padding-top: 28px;
+    }
+
+    .highlight h4 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .highlight p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    /* =========================================
+       KONTAKT (IZRAVNO, BEZ FORME)
+       ========================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      border-radius: 16px;
+      padding: 32px;
+      transition: border-color 0.25s ease;
+    }
+
+    .contact-card:hover {
+      border-color: var(--gold);
+    }
+
+    .contact-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .contact-value,
+    .contact-card a {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      color: var(--text-primary);
+      display: inline-block;
+      transition: color 0.25s ease;
+      word-break: break-word;
+    }
+
+    .contact-card a:hover {
+      color: var(--gold-light);
+    }
+
+    /* =========================================
+       FOOTER
+       ========================================= */
+    footer {
+      padding: 38px 0;
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      background: var(--bg-primary);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .privacy-trigger {
+      background: transparent;
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-light);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .privacy-trigger:hover {
+      background: rgba(201, 169, 110, 0.12);
+      border-color: var(--gold);
+      color: var(--text-primary);
+    }
+
+    /* =========================================
+       MODAL: POLITIKA PRIVATNOSTI
+       ========================================= */
+    .privacy-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(5, 5, 6, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .privacy-modal-overlay.open {
+      display: flex;
+    }
+
+    .privacy-modal {
+      width: 100%;
+      max-width: 920px;
+      max-height: 90vh;
+      background: var(--bg-secondary);
+      border: 1px solid var(--gold-dim);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+    }
+
+    .privacy-modal-header {
+      padding: 22px 28px;
+      background: #101012;
+      border-bottom: 1px solid var(--gold-dim);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .privacy-modal-header h2 {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+    }
+
+    .privacy-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .privacy-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid var(--gold-dim);
+      transition: all 0.25s ease;
+    }
+
+    .privacy-btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .privacy-btn-secondary:hover {
+      border-color: var(--gold);
+      background: rgba(201, 169, 110, 0.1);
+    }
+
+    .privacy-btn-primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0B0B0C;
+    }
+
+    .privacy-btn-primary:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+    }
+
+    .privacy-modal-body {
+      padding: 32px 28px;
+      overflow-y: auto;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.72;
+    }
+
+    .privacy-doc-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--text-primary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .privacy-doc-subtitle {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .privacy-modal-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      color: var(--gold-light);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--gold-dim);
+      padding-bottom: 6px;
+    }
+
+    .privacy-modal-body p {
+      margin-bottom: 12px;
+    }
+
+    .privacy-modal-body ul {
+      margin: 10px 0 16px 22px;
+    }
+
+    .privacy-modal-body li {
+      margin-bottom: 6px;
+    }
+
+    .privacy-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0 22px;
+      border: 1px solid var(--gold-dim);
+      border-radius: 12px;
+    }
+
+    .privacy-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      background: #141417;
+    }
+
+    .privacy-table th,
+    .privacy-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--gold-dim);
+      vertical-align: top;
+      font-size: 0.88rem;
+    }
+
+    .privacy-table th {
+      color: var(--gold-light);
+      font-weight: 500;
+      background: #1A1916;
+      letter-spacing: 0.04em;
+    }
+
+    .privacy-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .privacy-signature {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--gold-dim);
+      color: var(--text-primary);
+    }
+
+    .privacy-signature-line {
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      margin: 14px 0 6px;
+      font-family: var(--font-sans);
+    }
+
+    .privacy-modal-footer {
+      padding: 16px 28px;
+      background: #101012;
+      border-top: 1px solid var(--gold-dim);
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+      .privacy-modal-header,
+      .privacy-modal-body,
+      .privacy-modal-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+    }
+
+    /* =========================================
+       ANIMACIJA POJAVLJIVANJA (REVEAL)
+       ========================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================
+       RESPONZIVNOST
+       ========================================= */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gratis-card {
+        grid-template-columns: 1fr;
+        padding: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 72px 0;
+      }
+      .services-grid,
+      .about-grid,
+      .contact-grid,
+      .about-highlights {
+        grid-template-columns: 1fr;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        right: 0;
+        background: rgba(11, 11, 12, 0.98);
+        border-bottom: 1px solid var(--gold-dim);
+        flex-direction: column;
+        padding: 24px;
+        gap: 18px;
+        align-items: flex-start;
+      }
+      nav ul.open {
+        display: flex;
+      }
+      .hero {
+        padding: 110px 0 70px;
+      }
+      .contact-value,
+      .contact-card a {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
 </head>
-<body class="bg-white text-ink font-sans selection:bg-black selection:text-white overflow-x-hidden">
+<body>
 
-    <!-- Navigacijska traka (Header) -->
-    <header class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-borderline">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-            <div class="flex items-center justify-between h-20">
-                <!-- Logo -->
-                <a href="#" class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-black flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 bg-black rounded-full inline-block"></span>
-                    GLOBAL ART
-                </a>
+  <!-- STICKY NAVIGACIJA -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">Global <span>Art</span></a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Otvori izbornik" aria-expanded="false">
+        Izbornik
+      </button>
+      <nav aria-label="Glavna navigacija">
+        <ul id="navMenu">
+          <li><a href="#usluge">Usluge</a></li>
+          <li><a href="#gratis-paket">Gratis paket</a></li>
+          <li><a href="#o-nama">O nama</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-                <!-- Desktop Navigacija -->
-                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
-                    <a href="#ponuda" class="hover:text-black transition-colors py-2">Ponuda</a>
-                    <a href="#lokacije" class="hover:text-black transition-colors py-2">Lokacije</a>
-                    <a href="#privatni-eventi" class="hover:text-black transition-colors py-2">Vjenčanja i zaruke</a>
-                    <a href="#foto-video" class="hover:text-black transition-colors py-2">Foto &amp; Video</a>
-                    <a href="#kontakt" class="hover:text-black transition-colors py-2">Kontakt</a>
-                </nav>
+  <main>
+    <!-- HERO SEKCIJA -->
+    <section class="hero" aria-label="Početna sekcija">
+      <div class="hero-bg-image" aria-hidden="true"></div>
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
 
-                <!-- Desni CTA gumb -->
-                <div class="hidden md:flex items-center">
-                    <a href="#kontakt" class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium bg-black text-white rounded-full hover:bg-neutral-800 transition-colors">
-                        Zatražite ponudu
-                    </a>
-                </div>
+      <div class="container hero-content">
+        <div class="hero-eyebrow">Global Art · Ekskluzivni eventi</div>
+        <h1>Global Art — Organizacija događanja na <em>najvišoj razini</em></h1>
+        <p class="hero-subtitle">
+          Svečane gala večere, ekskluzivne degustacije, tematski partiji uz profesionalnog DJ-a, nastupe iluzionista, plesača i drugih izvođača, vjenčanja, after work druženja te privatna i korporativna događanja. Sva hrana, pića i degustacije organiziraju se isključivo u najboljim i vodećim hotelima te restoranima — uz besplatno fotografiranje i snimanje sadržaja uključeno u svaki paket.
+        </p>
 
-                <!-- Mobilni hamburger gumb -->
-                <button id="mobile-menu-btn" aria-label="Otvori izbornik" class="md:hidden p-2.5 text-black hover:bg-neutral-100 rounded-lg transition-colors">
-                    <i data-lucide="menu" class="w-6 h-6"></i>
-                </button>
-            </div>
+        <div class="hero-actions">
+          <a href="#usluge" class="btn btn-primary">Istraži usluge</a>
+          <a href="#kontakt" class="btn btn-outline">Izravan kontakt</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 – 09 RUBRIKE ORGANIZACIJE -->
+    <section id="usluge">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-label">Portfelj organizacije</div>
+            <h2>Deset pažljivo oblikovanih usluga</h2>
+          </div>
+          <p>Sva hrana, pića i degustacije organiziraju se isključivo u najboljim i vodećim hotelima te restoranima. Svaki koncept — od gala večera do opuštenih after work druženja — prilagođavamo prostoru, broju uzvanika i vašoj viziji, uz profesionalnog DJ-a i razne zabavne programe za goste.</p>
         </div>
 
-        <!-- Mobilni izbornik -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-borderline px-5 py-6 space-y-4">
-            <a href="#ponuda" class="mobile-link block text-base font-medium text-black py-2 border-b border-neutral-100">Ponuda</a>
-            <a href="#lokacije" class="mobile-link block text-base font-medium text-black py-2 border-b border-neutral-100">Lokacije</a>
-            <a href="#privatni-eventi" class="mobile-link block text-base font-medium text-black py-2 border-b border-neutral-100">Vjenčanja i zaruke</a>
-            <a href="#foto-video" class="mobile-link block text-base font-medium text-black py-2 border-b border-neutral-100">Foto &amp; Video</a>
-            <a href="#kontakt" class="mobile-link block text-base font-medium text-black py-2 border-b border-neutral-100">Kontakt</a>
-            <a href="#kontakt" class="mobile-link mt-4 block w-full text-center px-5 py-3 text-sm font-medium bg-black text-white rounded-full">
-                Zatražite ponudu
-            </a>
+        <div class="services-grid">
+          <!-- 01: Gala večere -->
+          <article class="service-card reveal">
+            <div class="service-media">
+              <span class="num-badge">01</span>
+              <img
+                src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=75"
+                alt="Svečana dvorana restorana s gostima i toplim osvjetljenjem bez vidljivog alkohola"
+                loading="lazy"
+                decoding="async"
+                data-fallback="Gala večere"
+              />
+            </div>
+            <div class="service-body">
+              <h3>Gala večere</h3>
+              <p>Svečane večere s vrhunskom gastronomijom, protokolarno osmišljenim rasporedom sjedenja i elegantnom dekoracijom. Sva hrana, pića i degustacije organiziraju se isključivo u najboljim i vodećim hotelima te restoranima.</p>
+            </div>
+          </article>
+
+          <!-- 02: Degustacija sireva, pršuta i vina -->
+          <article class="service-card reveal">
+            <div class="service-media">
+              <span class="num-badge">02</span>
+              <img
+                src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=900&q=75"
+                alt="Domaći sir i pršut posluženi na tanjuru"
+                loading="eager"
+                decoding="async"
+                data-fallback="Degustacija sireva, pršuta i vina"
+              />
+            </div>
+            <div class="service-body">
+              <h3>Degustacija sireva, pršuta i vina</h3>
+              <p>Intimne i ekskluzivne večeri posvećene pažljivo odabranim domaćim sirevima, pršutu i vrhunskim okusima. Sva hrana, pića i degustacije organiziraju se isključivo u najboljim i vodećim hotelima te restoranima.</p>
+            </div>
+          </article>
+
+          <!-- 03: Degustacija kraft piva i sireva (druga vrsta sira i prazna čaša, bez piva/alkohola) -->
+          <article class="service-card reveal">
+            <div class="service-media">
+              <span class="num-badge">03</span>
+              <img
+                src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=800&q=75"
+                alt="Odležani sir uz praznu čašu bez piva i alkohola"
+                loading="eager"
+                decoding="async"
+                data-fallback="Sir i prazna čaša"
+              />
+            </div>
+            <div class="service-body">
+              <h3>Degustacija kraft piva i sireva</h3>
+              <p>Vođene degustacijske večeri za manja društva, privatne skupove i team buildinge uz savršen spoj biranih sireva i vrhunske atmosfere — organizirane isključivo u najboljim i vodećim hotelima te restoranima.</p>
+            </div>
+          </article>
+
+          <!-- 04: Organizacija partija 70-e, 80-e, 90-e uz DJ-a -->
+          <article class="service-card reveal">
+            <div class="service-media">
+              <span class="num-badge">04</span>
+              <img
+                src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=75"
+                alt="Koncertna i disco rasvjeta s DJ atmosferom bez boca alkohola"
+                loading="lazy"
+                decoding="async"
+                data-fallback="Partiji 70-e, 80-e, 90-e"
+              />
+            </div>
+            <div class="service-body">
+              <h3>Organizacija partija (70-e, 80-e, 90-e)</h3>
+              <p>Tematske zabave uz hitove 70-ih, 80-ih i 90-ih, vrhunsko ozvučenje i scensku rasvjetu. Uz profesionalnog DJ-a organiziramo razne zabavne programe za goste — nastupe iluzionista, plesača i sličnih izvođača koji stvaraju nezaboravnu energiju.</p>
+            </div>
+          </article>
+
+          <!-- 05: Vjenčanja, krstitke, rođendani i privatne zabave -->
+          <article class="service-card reveal">
+            <div class="service-media">
+              <span class="num-badge">05</span>
+              <img
+                src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=75"
+                alt="Svečano uređena cvjetna dekoracija i stol za proslavu bez alkohola"
+                loading="lazy"
+                decoding="async"
+                data-fallback="Vjenčanja i proslave"
+              />
+            </div>
+            <div class="service-body">
+              <h3>Vjenčanja, krstitke, rođendani i privatne zabave</h3>
+              <p>Cjelovita organizacija vaših najvažnijih životnih trenutaka — od ideje do posljednjeg detalja, u potpunosti prilagođeno vašoj priči i budžetu.</p>
+            </div>
+          </article>
+
+          <!-- 06: Privatna događanja u hotelima i restoranima -->
+          <article class="service-card reveal">
+            <div class="service-media">
+              <span class="num-badge">06</span>
+              <img
+                src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=75"
+                alt="Profinjen prostor hotela i restorana pripremljen za event bez vidljivog alkohola"
+                loading="lazy"
+                decoding="async"
+                data-fallback="Hoteli i restorani"
+              />
+            </div>
+            <div class="service-body">
+              <h3>Privatna događanja u hotelima i restoranima</h3>
+              <p>Sva hrana, pića i degustacije organiziraju se isključivo u najboljim i vodećim hotelima te restoranima. Uz dogovor oko menija i profesionalnog DJ-a, organiziramo i razne zabavne programe za goste — nastupe iluzionista, plesača i sličnih izvođača.</p>
+            </div>
+          </article>
+
+          <!-- 07: Korporativni seminari, konferencije i poslovni susreti -->
+          <article class="service-card reveal">
+            <div class="service-media">
+              <span class="num-badge">07</span>
+              <img
+                src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=75"
+                alt="Moderna konferencijska dvorana bez alkohola"
+                loading="lazy"
+                decoding="async"
+                data-fallback="Seminari i konferencije"
+              />
+            </div>
+            <div class="service-body">
+              <h3>Korporativni seminari i konferencije</h3>
+              <p>Logistička i tehnička podrška za poslovne skupove, edukacije, panele i predstavljanja proizvoda na najvišoj organizacijskoj razini.</p>
+            </div>
+          </article>
+
+          <!-- 08: Izložbe, kulturni i tematski eventi -->
+          <article class="service-card reveal">
+            <div class="service-media">
+              <span class="num-badge">08</span>
+              <img
+                src="https://images.unsplash.com/photo-1531243269054-5ebf6f34081e?auto=format&fit=crop&w=900&q=75"
+                alt="Moderna umjetnička galerija i izložbeni prostor"
+                loading="lazy"
+                decoding="async"
+                data-fallback="Izložbe i kulturni eventi"
+              />
+            </div>
+            <div class="service-body">
+              <h3>Izložbe, kulturni i tematski eventi</h3>
+              <p>Organizacija izložbi slika, kulturnih večeri, sajmova i tematskih javnih događanja uz besprijekornu koordinaciju prostora i uzvanika.</p>
+            </div>
+          </article>
+
+          <!-- 09: Team building i druženja nakon posla -->
+          <article class="service-card reveal">
+            <div class="service-media">
+              <span class="num-badge">09</span>
+              <img
+                src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=75"
+                alt="Grupa ljudi u ugodnom razgovoru u modernom lounge prostoru bez alkohola"
+                loading="lazy"
+                decoding="async"
+                data-fallback="Team building"
+              />
+            </div>
+            <div class="service-body">
+              <h3>Team building i druženja nakon posla</h3>
+              <p>Opuštena poslovna i društvena okupljanja u ugodnom ambijentu radi jačanja timskog duha, umrežavanja i novih poznanstava.</p>
+            </div>
+          </article>
+
+          <!-- 11: After work okupljanja — upoznavanje i druženje -->
+          <article class="service-card reveal">
+            <div class="service-media">
+              <span class="num-badge">11</span>
+              <img
+                src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=75"
+                alt="Opušteno večernje druženje i upoznavanje u toplom ambijentu modernog lounge prostora"
+                loading="eager"
+                decoding="async"
+                data-fallback="After work okupljanja"
+              />
+            </div>
+            <div class="service-body">
+              <h3>After work okupljanja — upoznavanje i druženje</h3>
+              <p>Opuštena večernja druženja nakon radnog vremena osmišljena za upoznavanje novih ljudi, kvalitetan razgovor i stvaranje novih poznanstava. Ugodan ambijent probranih lokala, lagana glazba i nenametljiva organizacija bez pritiska — idealno za sve koji žele proširiti krug ljudi u dobrom društvu.</p>
+            </div>
+          </article>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <main>
-        <!-- 1. Hero sekcija -->
-        <section class="pt-32 pb-16 sm:pt-40 sm:pb-24 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
-            <div class="max-w-4xl">
-                <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-muted mb-6">
-                    Global Art &mdash; Ekskluzivni eventi &amp; doživljaji
-                </p>
-                <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] text-black mb-8">
-                    Gala večere, degustacije, after work druženja i privatne proslave na jednom mjestu.
-                </h1>
-                <p class="text-lg sm:text-xl text-muted leading-relaxed max-w-2xl mb-10">
-                    Organiziramo vrhunske gastronomske i društvene događaje u najuglednijim restoranima, hotelima i privatnim prostorima u gradu &mdash; uz kompletan zabavni program te profesionalni foto i video sadržaj uključen u paket.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="#ponuda" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm sm:text-base font-medium bg-black text-white rounded-full hover:bg-neutral-800 transition-colors">
-                        Istražite ponudu
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </a>
-                    <a href="#kontakt" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm sm:text-base font-medium bg-white text-black border border-black rounded-full hover:bg-neutral-50 transition-colors">
-                        Kontaktirajte nas
-                    </a>
-                </div>
-            </div>
-
-            <!-- Velika Hero fotografija -->
-            <div class="mt-14 sm:mt-20 rounded-2xl overflow-hidden border border-borderline bg-surface">
-                <div class="aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden">
-                    <img 
-                        src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1800&q=85" 
-                        alt="Gala večera u elegantnom restoranu u organizaciji Global Art"
-                        class="w-full h-full object-cover"
-                        onerror="this.src='https://placehold.co/1600x700/111111/FFFFFF?text=Global+Art+Gala+Events'"
-                    >
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. Glavna ponuda u stupcima -->
-        <section id="ponuda" class="py-20 sm:py-28 border-t border-borderline px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-                <div>
-                    <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-muted mb-3">Naši formati</h2>
-                    <h3 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-black">
-                        Doživljaji prilagođeni svakoj publici
-                    </h3>
-                </div>
-                <p class="text-muted max-w-md text-sm sm:text-base">
-                    Od svečanih večera i stručno vođenih degustacija do opuštenih after work druženja. Kliknite na fotografiju za uvećani prikaz.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
-                <!-- Stupac 1: Gala večera -->
-                <article class="gallery-card group rounded-2xl border border-borderline bg-white overflow-hidden hover:border-black transition-colors duration-300 flex flex-col">
-                    <div 
-                        class="aspect-[16/10] w-full overflow-hidden bg-surface cursor-pointer"
-                        onclick="openLightbox('https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1400&q=85', 'Organizacija gala večera', 'Svečana atmosfera, vrhunska gastronomija u više sljedova i cjelovečernji zabavni program.')"
-                    >
-                        <img 
-                            src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1000&q=80" 
-                            alt="Organizacija gala večere i zabavnog programa"
-                            class="w-full h-full object-cover"
-                            onerror="this.src='https://placehold.co/900x600/F3F3F3/111111?text=Gala+Večera'"
-                        >
-                    </div>
-                    <div class="p-8 sm:p-10 flex flex-col flex-1 justify-between">
-                        <div>
-                            <div class="text-xs font-semibold uppercase tracking-[0.2em] text-muted mb-3">01 / Ekskluzivno</div>
-                            <h4 class="font-display font-bold text-2xl sm:text-3xl text-black mb-4">Organizacija gala večera</h4>
-                            <p class="text-muted leading-relaxed mb-4">
-                                Kreiramo elegantne večeri u prestižnim dvoranama i restoranima s pažljivo osmišljenim jelovnikom u više sljedova, vrhunskom vinskom pratnjom i besprijekornim protokolom prijema gostiju.
-                            </p>
-                            <p class="text-sm text-black bg-surface border border-borderline rounded-xl p-4 leading-relaxed">
-                                <strong>Zabavni program:</strong> Večer upotpunjujemo glazbom uživo, akustičnim sastavima, DJ nastupom, nastupima iluzionista i mađioničara te profesionalnim voditeljem programa.
-                            </p>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Stupac 2: Degustacija najboljih craft piva i sireva -->
-                <article class="gallery-card group rounded-2xl border border-borderline bg-white overflow-hidden hover:border-black transition-colors duration-300 flex flex-col">
-                    <div 
-                        class="aspect-[16/10] w-full overflow-hidden bg-surface cursor-pointer"
-                        onclick="openLightbox('https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=1400&q=85', 'Degustacija craft piva i sireva', 'Najbolja domaća i strana craft piva sljubljena s biranim sirevima na atraktivnim gradskim lokacijama.')"
-                    >
-                        <img 
-                            src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=1000&q=80" 
-                            alt="Degustacija najboljih craft piva i sireva"
-                            class="w-full h-full object-cover"
-                            onerror="this.src='https://placehold.co/900x600/F3F3F3/111111?text=Craft+Pivo+i+Sirevi'"
-                        >
-                    </div>
-                    <div class="p-8 sm:p-10 flex flex-col flex-1 justify-between">
-                        <div>
-                            <div class="text-xs font-semibold uppercase tracking-[0.2em] text-muted mb-3">02 / Gastro &amp; Craft</div>
-                            <h4 class="font-display font-bold text-2xl sm:text-3xl text-black mb-4">Degustacija najboljih craft piva &amp; sireva</h4>
-                            <p class="text-muted leading-relaxed mb-4">
-                                Održava se na najboljim lokacijama u gradu, gdje gosti imaju priliku kušati pomno odabrana domaća i svjetska craft piva uparena s vrhunskim zanatskim sirevima i pratećim zalogajima.
-                            </p>
-                            <p class="text-sm text-black bg-surface border border-borderline rounded-xl p-4 leading-relaxed">
-                                <strong>Doživljaj:</strong> Opuštena atmosfera uz kratko stručno predstavljanje stilova piva i savršeno sljubljivanje okusa &mdash; idealno za druženja, timove i ljubitelje dobrih okusa.
-                            </p>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Stupac 3: Degustacija vrhunskih vina uz sir i domaći pršut -->
-                <article class="gallery-card group rounded-2xl border border-borderline bg-white overflow-hidden hover:border-black transition-colors duration-300 flex flex-col">
-                    <div 
-                        class="aspect-[16/10] w-full overflow-hidden bg-surface cursor-pointer"
-                        onclick="openLightbox('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1400&q=85', 'Degustacija vina, sira i domaćeg pršuta', 'Vrhunska vina u kombinaciji s domaćim pršutom i selekcijom sireva uz ugodan zabavni program.')"
-                    >
-                        <img 
-                            src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80" 
-                            alt="Degustacija vrhunskih vina uz sir i domaći pršut"
-                            class="w-full h-full object-cover"
-                            onerror="this.src='https://placehold.co/900x600/F3F3F3/111111?text=Vino+Sir+Pršut'"
-                        >
-                    </div>
-                    <div class="p-8 sm:p-10 flex flex-col flex-1 justify-between">
-                        <div>
-                            <div class="text-xs font-semibold uppercase tracking-[0.2em] text-muted mb-3">03 / Enologija</div>
-                            <h4 class="font-display font-bold text-2xl sm:text-3xl text-black mb-4">Degustacija vrhunskih vina, sira i domaćeg pršuta</h4>
-                            <p class="text-muted leading-relaxed mb-4">
-                                Večeri posvećene vrhunskim etiketama vina koje se poslužuju uz pažljivo odabrane sireve i autentični domaći pršut. Savršen spoj tradicije, elegancije i ugodnog razgovora u odabranim vinskim barovima i restoranima.
-                            </p>
-                            <p class="text-sm text-black bg-surface border border-borderline rounded-xl p-4 leading-relaxed">
-                                <strong>Zabavni program:</strong> Lagana akustična glazba uživo, saksofonist ili DJ set uz interaktivne nastupe koji večeri daju poseban šarm i opuštenu dinamiku.
-                            </p>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Stupac 4: After work druženje -->
-                <article class="gallery-card group rounded-2xl border border-borderline bg-white overflow-hidden hover:border-black transition-colors duration-300 flex flex-col">
-                    <div 
-                        class="aspect-[16/10] w-full overflow-hidden bg-surface cursor-pointer"
-                        onclick="openLightbox('https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1400&q=85', 'After work druženje i intimna okupljanja', 'Upoznavanje ljudi i opušteno druženje nakon posla u ugodnoj atmosferi manjih gradskih lokala.')"
-                    >
-                        <img 
-                            src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1000&q=80" 
-                            alt="After work druženje, upoznavanje ljudi i intimna okupljanja u manjem lokalu"
-                            class="w-full h-full object-cover"
-                            onerror="this.src='https://placehold.co/900x600/F3F3F3/111111?text=After+Work+Druženje'"
-                        >
-                    </div>
-                    <div class="p-8 sm:p-10 flex flex-col flex-1 justify-between">
-                        <div>
-                            <div class="text-xs font-semibold uppercase tracking-[0.2em] text-muted mb-3">04 / Druženje &amp; Upoznavanje</div>
-                            <h4 class="font-display font-bold text-2xl sm:text-3xl text-black mb-4">After work druženje &amp; intimna okupljanja</h4>
-                            <p class="text-muted leading-relaxed mb-4">
-                                Organiziramo opuštena after work druženja, večeri upoznavanja i intimna okupljanja u toploj atmosferi manjih gradskih lokala. Cilj je stvoriti prirodan i nenametljiv ambijent u kojem je lako započeti razgovor nakon radnog dana.
-                            </p>
-                            <p class="text-sm text-black bg-surface border border-borderline rounded-xl p-4 leading-relaxed">
-                                <strong>Koncept:</strong> Ograničen broj sudionika, piće dobrodošlice, diskretna organizacija i ugodna glazbena pozadina za kvalitetna poznanstva, networking i nova prijateljstva.
-                            </p>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- 3. Ekskluzivne lokacije -->
-        <section id="lokacije" class="py-20 sm:py-28 border-t border-borderline bg-surface px-5 sm:px-8 lg:px-12">
-            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-                <div class="lg:col-span-5">
-                    <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-muted mb-3">Lokacije</h2>
-                    <h3 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-black leading-tight mb-6">
-                        Najbolji i najugledniji prostori u gradu.
-                    </h3>
-                    <p class="text-muted text-base sm:text-lg leading-relaxed mb-6">
-                        Svi naši događaji održavaju se isključivo u provjerenim, najuglednijim <strong class="text-black font-semibold">restoranima, hotelima i ekskluzivnim privatnim prostorima</strong>. Biramo lokacije prema broju uzvanika, karakteru događaja i željenoj atmosferi.
-                    </p>
-                    <div class="space-y-4 pt-4">
-                        <div class="flex items-start gap-3">
-                            <i data-lucide="utensils" class="w-5 h-5 text-black mt-0.5 shrink-0"></i>
-                            <span class="text-sm sm:text-base text-muted"><strong class="text-black">Renomirani restorani</strong> s vrhunskom kuhinjom i vinskim kartama</span>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <i data-lucide="building-2" class="w-5 h-5 text-black mt-0.5 shrink-0"></i>
-                            <span class="text-sm sm:text-base text-muted"><strong class="text-black">Prestižni hoteli i dvorane</strong> za gala večere i veće skupove</span>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <i data-lucide="key-round" class="w-5 h-5 text-black mt-0.5 shrink-0"></i>
-                            <span class="text-sm sm:text-base text-muted"><strong class="text-black">Privatni prostori i manji lokali</strong> za potpunu diskreciju i intimnost</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="lg:col-span-7">
-                    <div class="rounded-2xl overflow-hidden border border-borderline bg-white">
-                        <div class="aspect-[16/10] w-full overflow-hidden">
-                            <img 
-                                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85" 
-                                alt="Ugledan restoran i ekskluzivan prostor za događaje"
-                                class="w-full h-full object-cover"
-                                onerror="this.src='https://placehold.co/1200x750/EAEAEA/111111?text=Restorani+i+Hoteli'"
-                            >
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. Privatne zabave, vjenčanja i zaruke -->
-        <section id="privatni-eventi" class="py-20 sm:py-28 border-t border-borderline px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-                <div class="lg:col-span-6 order-2 lg:order-1">
-                    <div class="rounded-2xl overflow-hidden border border-borderline bg-surface">
-                        <div class="aspect-[4/3] w-full overflow-hidden">
-                            <img 
-                                src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=85" 
-                                alt="Organizacija vjenčanja, zaruka i privatnih zabava"
-                                class="w-full h-full object-cover"
-                                onerror="this.src='https://placehold.co/1000x750/F3F3F3/111111?text=Vjenčanja+i+Zaruke'"
-                            >
-                        </div>
-                    </div>
-                </div>
-                <div class="lg:col-span-6 order-1 lg:order-2">
-                    <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-muted mb-3">Privatne proslave</h2>
-                    <h3 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-black leading-tight mb-6">
-                        Privatne zabave, vjenčanja i zaruke.
-                    </h3>
-                    <p class="text-muted text-base sm:text-lg leading-relaxed mb-6">
-                        Osim poslovnih i javnih događaja, specijalizirani smo za organizaciju najvažnijih osobnih trenutaka. Od romantične prosidbe i zaruka u intimnom okruženju, preko privatnih rođendanskih i obljetničkih zabava, do cjelokupne organizacije vjenčanja.
-                    </p>
-                    <p class="text-muted text-base leading-relaxed mb-8">
-                        Preuzimamo izbor prostora, dekoracije, gastronomsku ponudu, glazbu i zabavni program te koordinaciju na sam dan događaja &mdash; kako biste vi i vaši najbliži mogli bezbrižno uživati u svakom trenutku.
-                    </p>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-borderline">
-                        <div>
-                            <div class="font-display font-bold text-lg text-black">Zaruke</div>
-                            <div class="text-xs text-muted mt-1">Romantični scenariji &amp; privatne lokacije</div>
-                        </div>
-                        <div>
-                            <div class="font-display font-bold text-lg text-black">Vjenčanja</div>
-                            <div class="text-xs text-muted mt-1">Kompletna logistika od ideje do slavlja</div>
-                        </div>
-                        <div>
-                            <div class="font-display font-bold text-lg text-black">Privatne zabave</div>
-                            <div class="text-xs text-muted mt-1">Rođendani, obljetnice &amp; tematske večeri</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. Foto i video sadržaj u paketu -->
-        <section id="foto-video" class="py-20 sm:py-28 border-t border-borderline px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
-            <div class="rounded-3xl bg-black text-white p-8 sm:p-14 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                <div class="lg:col-span-7">
-                    <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400 mb-4">
-                        <i data-lucide="camera" class="w-4 h-4"></i>
-                        Uključeno u paket usluga
-                    </div>
-                    <h3 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight mb-6">
-                        Profesionalan video i foto sadržaj za svaku uspomenu.
-                    </h3>
-                    <p class="text-neutral-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                        Uz svaki odabrani paket usluga klijenti dobivaju profesionalno snimljen <strong class="text-white">foto i video sadržaj</strong> s događaja &mdash; obrađene fotografije visoke rezolucije te dinamičan video sažetak (aftermovie / reels) spreman za dijeljenje na društvenim mrežama ili čuvanje kao trajna uspomena.
-                    </p>
-                </div>
-                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-                    <div class="p-6 rounded-2xl bg-white/10 border border-white/10">
-                        <div class="flex items-center gap-3 mb-2">
-                            <i data-lucide="image" class="w-5 h-5 text-white"></i>
-                            <span class="font-display font-bold text-lg">Fotografije</span>
-                        </div>
-                        <p class="text-sm text-neutral-300">Bilježenje atmosfere, detalja, uzvanika i ključnih trenutaka večeri.</p>
-                    </div>
-                    <div class="p-6 rounded-2xl bg-white/10 border border-white/10">
-                        <div class="flex items-center gap-3 mb-2">
-                            <i data-lucide="video" class="w-5 h-5 text-white"></i>
-                            <span class="font-display font-bold text-lg">Video sažetak</span>
-                        </div>
-                        <p class="text-sm text-neutral-300">Kratki montirani video i highlights idealni za uspomenu ili promociju.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. Kontakt sekcija -->
-        <section id="kontakt" class="py-20 sm:py-28 border-t border-borderline px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
-            <div class="max-w-4xl mx-auto text-center">
-                <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-muted mb-3">Kontakt</h2>
-                <h3 class="font-display font-bold text-3xl sm:text-5xl tracking-tight text-black mb-6">
-                    Rezervirajte svoj termin.
-                </h3>
-                <p class="text-muted text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-12">
-                    Javite nam se izravno putem telefona ili e-maila za dogovor lokacije, programa i ponude prilagođene vašem događaju.
-                </p>
-
-                <!-- Direktni klikabilni kontakti -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
-                    <a 
-                        href="tel:+385955235639" 
-                        class="group p-8 sm:p-10 rounded-2xl bg-black text-white hover:bg-neutral-800 transition-all duration-300 flex flex-col items-center justify-center gap-4"
-                    >
-                        <div class="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center group-hover:scale-105 transition-transform">
-                            <i data-lucide="phone" class="w-6 h-6 text-white"></i>
-                        </div>
-                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400">Nazovite nas</span>
-                        <span class="font-display font-bold text-2xl sm:text-3xl tracking-tight">095 523 5639</span>
-                    </a>
-
-                    <a 
-                        href="mailto:teamglobalart@gmail.com" 
-                        class="group p-8 sm:p-10 rounded-2xl border border-black bg-white text-black hover:bg-neutral-50 transition-all duration-300 flex flex-col items-center justify-center gap-4"
-                    >
-                        <div class="w-14 h-14 rounded-full bg-neutral-100 flex items-center justify-center group-hover:scale-105 transition-transform">
-                            <i data-lucide="mail" class="w-6 h-6 text-black"></i>
-                        </div>
-                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Pošaljite e-mail</span>
-                        <span class="font-display font-bold text-lg sm:text-xl lg:text-2xl tracking-tight break-all">teamglobalart@gmail.com</span>
-                    </a>
-                </div>
-
-                <!-- Osnovni podaci obrta -->
-                <div class="pt-8 border-t border-borderline grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
-                    <div class="flex flex-col items-center gap-2">
-                        <i data-lucide="map-pin" class="w-5 h-5 text-black"></i>
-                        <div class="font-semibold text-black">Adresa</div>
-                        <div class="text-muted">Krivaj Sunjski 6 / Zagreb</div>
-                    </div>
-                    <div class="flex flex-col items-center gap-2">
-                        <i data-lucide="clock" class="w-5 h-5 text-black"></i>
-                        <div class="font-semibold text-black">Radno vrijeme</div>
-                        <div class="text-muted">Pon – Ned: 07:00 – 22:00</div>
-                    </div>
-                    <div class="flex flex-col items-center gap-2">
-                        <i data-lucide="file-text" class="w-5 h-5 text-black"></i>
-                        <div class="font-semibold text-black">Podaci obrta</div>
-                        <div class="text-muted">OIB: 18993174483</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Podnožje (Footer) -->
-    <footer class="border-t border-borderline bg-white py-12 px-5 sm:px-8 lg:px-12">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="text-sm text-muted text-center md:text-left">
-                &copy; 2026 <span class="text-black font-semibold">Global Art</span> &ndash; obrt za organizaciju evenata. Sva prava pridržana.
-                <div class="mt-1 text-xs">
-                    Krivaj Sunjski 6 &bull; OIB: 18993174483 &bull; 
-                    <a href="tel:+385955235639" class="hover:text-black transition-colors">095 523 5639</a> &bull; 
-                    <a href="mailto:teamglobalart@gmail.com" class="hover:text-black transition-colors">teamglobalart@gmail.com</a>
-                </div>
-                <div class="mt-1 text-xs">Radno vrijeme: Pon – Ned: 07:00 – 22:00</div>
-            </div>
-            
-            <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-muted">
-                <a href="#ponuda" class="hover:text-black transition-colors">Ponuda</a>
-                <a href="#lokacije" class="hover:text-black transition-colors">Lokacije</a>
-                <a href="#privatni-eventi" class="hover:text-black transition-colors">Vjenčanja i zaruke</a>
-                <a href="#kontakt" class="hover:text-black transition-colors">Kontakt</a>
-                <button 
-                    type="button"
-                    onclick="openPrivacyModal()" 
-                    class="text-black font-medium underline underline-offset-4 hover:text-muted transition-colors cursor-pointer"
-                >
-                    Politika privatnosti Global Art
-                </button>
-            </div>
-
-            <div class="flex items-center gap-4 text-black">
-                <a href="#" aria-label="Instagram" class="p-2 rounded-full border border-borderline hover:border-black transition-colors">
-                    <i data-lucide="instagram" class="w-4 h-4"></i>
-                </a>
-                <a href="#" aria-label="LinkedIn" class="p-2 rounded-full border border-borderline hover:border-black transition-colors">
-                    <i data-lucide="linkedin" class="w-4 h-4"></i>
-                </a>
-                <a href="#" aria-label="Facebook" class="p-2 rounded-full border border-borderline hover:border-black transition-colors">
-                    <i data-lucide="facebook" class="w-4 h-4"></i>
-                </a>
-            </div>
+    <!-- 10: BESPLATNO FOTOGRAFIRANJE I SNIMANJE (UKLJUČENI PAKET) -->
+    <section id="gratis-paket" class="section-alt">
+      <div class="container">
+        <div class="gratis-card reveal">
+          <div>
+            <span class="gratis-badge">10 · Uključeni paket</span>
+            <h2>Besplatno fotografiranje i snimanje sadržaja</h2>
+            <p>
+              Uz <strong>bilo koju od navedenih organizacija</strong> dobivate potpuno besplatnu uslugu profesionalnog fotografiranja događanja i snimanja kratkog video sadržaja u svrhu trajne uspomene.
+            </p>
+            <ul class="gratis-list">
+              <li>Fotografiranje ključnih trenutaka i atmosfere događanja</li>
+              <li>Snimanje kratkog video zapisa za uspomenu i dijeljenje</li>
+              <li>Bez skrivenih troškova — automatski uključeno uz svaki paket</li>
+            </ul>
+          </div>
+          <div class="gratis-media">
+            <img
+              src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=75"
+              alt="Profesionalni fotoaparat i video oprema u tamnom ambijentu"
+              loading="lazy"
+              decoding="async"
+              data-fallback="Besplatno snimanje"
+            />
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <!-- Lightbox modal za galeriju -->
-    <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 opacity-0 invisible flex items-center justify-center p-4 sm:p-8" onclick="closeLightbox(event)">
-        <button 
-            onclick="closeLightbox(event, true)" 
-            aria-label="Zatvori prikaz"
-            class="absolute top-5 right-5 sm:top-8 sm:right-8 p-3 text-white/80 hover:text-white hover:bg-white/10 rounded-full transition-colors"
-        >
-            <i data-lucide="x" class="w-7 h-7"></i>
+    <!-- O NAMA -->
+    <section id="o-nama">
+      <div class="container about-grid reveal">
+        <div>
+          <div class="section-label">O nama</div>
+          <h2>Elegancija, preciznost i povjerenje</h2>
+        </div>
+        <div class="about-text">
+          <p>
+            Global Art posvećen je kreiranju događanja koja ostavljaju snažan i dugotrajan dojam. Sva hrana, pića i degustacije organiziraju se isključivo u najboljim i vodećim hotelima te restoranima, a uz profesionalnog DJ-a osiguravamo i razne zabavne programe za goste — nastupe iluzionista, plesača i sličnih izvođača.
+          </p>
+          <div class="about-highlights">
+            <div class="highlight">
+              <h4>Vodeći hoteli i restorani</h4>
+              <p>Sva hrana, pića i degustacije organiziraju se isključivo u najboljim i vodećim hotelima te restoranima.</p>
+            </div>
+            <div class="highlight">
+              <h4>Zabavni programi uživo</h4>
+              <p>Uz profesionalnog DJ-a organiziramo nastupe iluzionista, plesača i sličnih izvođača za vaše goste.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt" class="section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-label">Izravan kontakt</div>
+            <h2>Započnimo organizaciju vašeg događanja</h2>
+          </div>
+          <p>Kontaktirajte nas izravno telefonom ili e-mailom — odgovaramo brzo i dogovaramo sve detalje bez kompliciranih obrazaca.</p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-card">
+            <div class="contact-label">Telefon</div>
+            <a href="tel:+385955235639">+385 95 523 5639</a>
+          </div>
+          <div class="contact-card">
+            <div class="contact-label">E-mail</div>
+            <a href="mailto:teamglobalart@gmail.com">teamglobalart@gmail.com</a>
+          </div>
+          <div class="contact-card">
+            <div class="contact-label">Radno vrijeme</div>
+            <div class="contact-value">07:00 – 22:00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Global Art — Organizacija događanja na najvišoj razini</div>
+      <div class="footer-links">
+        <button type="button" class="privacy-trigger" id="openPrivacyModal" aria-haspopup="dialog" aria-controls="privacyModal">
+          Politika privatnosti
         </button>
-
-        <div class="max-w-5xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
-            <img 
-                id="lightbox-img" 
-                src="" 
-                alt="" 
-                class="max-h-[75vh] w-auto rounded-xl object-contain shadow-2xl border border-white/10"
-            >
-            <div class="mt-6 text-center max-w-2xl px-4">
-                <h4 id="lightbox-title" class="font-display font-bold text-xl sm:text-2xl text-white"></h4>
-                <p id="lightbox-desc" class="text-sm sm:text-base text-neutral-300 mt-2"></p>
-            </div>
-        </div>
+        <div>Sva prava pridržana</div>
+      </div>
     </div>
+  </footer>
 
-    <!-- Modal: Politika privatnosti Global Art -->
-    <div id="privacy-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm opacity-0 invisible flex items-center justify-center p-4 sm:p-6" onclick="closePrivacyModal(event)">
-        <div class="bg-white text-ink rounded-2xl border border-borderline shadow-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
-            <!-- Zaglavlje modala -->
-            <div class="flex items-center justify-between px-6 sm:px-8 py-5 border-b border-borderline bg-surface">
-                <div>
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Global Art, obrt za usluge</p>
-                    <h2 class="font-display font-bold text-xl sm:text-2xl text-black">Politika privatnosti Global Art</h2>
-                </div>
-                <button 
-                    type="button"
-                    onclick="closePrivacyModal(event, true)" 
-                    aria-label="Zatvori politiku privatnosti"
-                    class="p-2 rounded-full hover:bg-neutral-200 text-black transition-colors"
-                >
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <!-- Sadržaj modala -->
-            <div class="p-6 sm:p-8 overflow-y-auto space-y-6 text-sm leading-relaxed text-muted">
-                <!-- Osnovna tablica -->
-                <div class="overflow-x-auto rounded-xl border border-borderline">
-                    <table class="w-full text-left border-collapse text-sm">
-                        <tbody>
-                            <tr class="border-b border-borderline">
-                                <th class="py-2.5 px-4 bg-surface font-semibold text-black w-1/3">Naziv poslovnog subjekta</th>
-                                <td class="py-2.5 px-4">Global Art, obrt za usluge</td>
-                            </tr>
-                            <tr class="border-b border-borderline">
-                                <th class="py-2.5 px-4 bg-surface font-semibold text-black">Sjedište / adresa</th>
-                                <td class="py-2.5 px-4">Krivaj Sunjski 6</td>
-                            </tr>
-                            <tr class="border-b border-borderline">
-                                <th class="py-2.5 px-4 bg-surface font-semibold text-black">OIB</th>
-                                <td class="py-2.5 px-4">18993174483</td>
-                            </tr>
-                            <tr class="border-b border-borderline">
-                                <th class="py-2.5 px-4 bg-surface font-semibold text-black">Kontakt e-mail</th>
-                                <td class="py-2.5 px-4"><a href="mailto:teamglobalart@gmail.com" class="text-black underline">teamglobalart@gmail.com</a></td>
-                            </tr>
-                            <tr>
-                                <th class="py-2.5 px-4 bg-surface font-semibold text-black">Datum primjene</th>
-                                <td class="py-2.5 px-4">25.06.2026</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <p>
-                    Ova Politika privatnosti objašnjava koje osobne podatke prikuplja i obrađuje <strong class="text-black">Global Art, obrt za usluge</strong> u vezi s web stranicom, kontakt formom, komunikacijom s korisnicima, izradom ponuda, pružanjem usluga za događaje i izdavanjem računa.
-                </p>
-
-                <div>
-                    <h3 class="font-display font-bold text-base text-black mb-2">1. Voditelj obrade osobnih podataka</h3>
-                    <p>Voditelj obrade osobnih podataka je poslovni subjekt koji pruža usluge za evente i organizaciju pod nazivom <strong class="text-black">Global Art - obrt za usluge</strong> sa sjedištem na adresi Krivaj Sunjski 6, OIB: 18993174483.</p>
-                    <p class="mt-1">Za pitanja vezana uz zaštitu osobnih podataka možete se obratiti putem e-maila: <a href="mailto:teamglobalart@gmail.com" class="text-black underline">teamglobalart@gmail.com</a> ili pisanim putem na adresu sjedišta.</p>
-                </div>
-
-                <div>
-                    <h3 class="font-display font-bold text-base text-black mb-2">2. Koje osobne podatke prikupljamo</h3>
-                    <p class="mb-2">Ovisno o načinu komunikacije i vrsti usluge, možemo obrađivati sljedeće kategorije osobnih podataka:</p>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li>ime i prezime ili naziv naručitelja usluge,</li>
-                        <li>e-mail adresa, broj telefona i drugi kontakt podaci,</li>
-                        <li>adresa prostora na kojem se usluga obavlja, ako je potrebna za izvršenje usluge,</li>
-                        <li>podaci iz poruke ili upita koji nam korisnik dobrovoljno dostavi,</li>
-                        <li>podaci potrebni za izradu ponude, narudžbu, izvršenje usluge i izdavanje računa,</li>
-                        <li>fotografije prostora prije i/ili poslije eventa samo kada je to dogovoreno ili potrebno za dokazivanje stanja, reklamaciju, ponudu ili uz dopuštenje korisnika za objavu,</li>
-                        <li>tehnički podaci o korištenju web stranice, ako se koriste kolačići ili analitički alati.</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3 class="font-display font-bold text-base text-black mb-2">3. Svrhe i pravne osnove obrade</h3>
-                    <p class="mb-3">Osobne podatke obrađujemo samo kada za to postoji odgovarajuća svrha i pravna osnova. Najčešće svrhe obrade prikazane su u tablici u nastavku.</p>
-                    <div class="overflow-x-auto rounded-xl border border-borderline">
-                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                            <thead class="bg-surface text-black">
-                                <tr class="border-b border-borderline">
-                                    <th class="py-2.5 px-3 font-semibold">Svrha obrade</th>
-                                    <th class="py-2.5 px-3 font-semibold">Primjeri podataka</th>
-                                    <th class="py-2.5 px-3 font-semibold">Pravna osnova</th>
-                                    <th class="py-2.5 px-3 font-semibold">Rok čuvanja</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-borderline">
-                                <tr>
-                                    <td class="py-2.5 px-3 text-black font-medium">Odgovaranje na upite i kontakt formu</td>
-                                    <td class="py-2.5 px-3">ime, kontakt podaci, sadržaj upita</td>
-                                    <td class="py-2.5 px-3">radnje prije sklapanja ugovora / legitimni interes</td>
-                                    <td class="py-2.5 px-3">do završetka komunikacije, a najdulje 12 mjeseci ako ne dođe do suradnje</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2.5 px-3 text-black font-medium">Izrada ponude i dogovor termina</td>
-                                    <td class="py-2.5 px-3">kontakt podaci, adresa lokacije, vrsta usluge</td>
-                                    <td class="py-2.5 px-3">radnje prije sklapanja ugovora / izvršenje ugovora</td>
-                                    <td class="py-2.5 px-3">do isteka poslovne potrebe ili zakonskih rokova</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2.5 px-3 text-black font-medium">Pružanje usluge</td>
-                                    <td class="py-2.5 px-3">kontakt, adresa prostora, napomene o prostoru</td>
-                                    <td class="py-2.5 px-3">izvršenje ugovora</td>
-                                    <td class="py-2.5 px-3">za vrijeme pružanja usluge i prema zakonskim rokovima</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2.5 px-3 text-black font-medium">Izdavanje računa i knjigovodstvo</td>
-                                    <td class="py-2.5 px-3">podaci na računu, način plaćanja</td>
-                                    <td class="py-2.5 px-3">pravna obveza</td>
-                                    <td class="py-2.5 px-3">sukladno računovodstvenim i poreznim propisima</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2.5 px-3 text-black font-medium">Rješavanje reklamacija i zaštita prava</td>
-                                    <td class="py-2.5 px-3">komunikacija, fotografije, dokumentacija</td>
-                                    <td class="py-2.5 px-3">legitimni interes / pravna obveza</td>
-                                    <td class="py-2.5 px-3">dok traje postupak i prema zastarnim rokovima</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2.5 px-3 text-black font-medium">Objava fotografija prije/poslije</td>
-                                    <td class="py-2.5 px-3">fotografije prostora, bez nepotrebnih osobnih detalja</td>
-                                    <td class="py-2.5 px-3">privola ili dogovor s klijentom</td>
-                                    <td class="py-2.5 px-3">do povlačenja privole ili prestanka svrhe</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2.5 px-3 text-black font-medium">Sigurnost web stranice</td>
-                                    <td class="py-2.5 px-3">IP adresa, tehnički logovi</td>
-                                    <td class="py-2.5 px-3">legitimni interes</td>
-                                    <td class="py-2.5 px-3">kratko, prema postavkama hostinga i sigurnosnih alata</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="font-display font-bold text-base text-black mb-2">4. Kontakt forma i komunikacija</h3>
-                    <p>Kada korisnik ispuni kontakt formu, pošalje e-mail, WhatsApp poruku ili nas kontaktira telefonom, dostavljene podatke koristimo kako bismo odgovorili na upit, pripremili ponudu, dogovorili termin ili pružili traženu uslugu.</p>
-                    <p class="mt-1">Korisnik ne treba slati osjetljive osobne podatke koji nisu potrebni za upit ili pružanje usluge. Ako takvi podaci budu dostavljeni bez potrebe, obrađivat će se samo u mjeri nužnoj za odgovor ili zaštitu prava i interesa stranaka.</p>
-                </div>
-
-                <div>
-                    <h3 class="font-display font-bold text-base text-black mb-2">5. Fotografije prije i tijekom eventa</h3>
-                    <p>U određenim slučajevima mogu se napraviti fotografije prostora prije i tijekom eventa radi izrade ponude, evidencije stanja, rješavanja reklamacije, zaštite od neutemeljenih zahtjeva ili prikaza rezultata rada.</p>
-                    <p class="mt-1">Fotografije za javnu objavu na web stranici, društvenim mrežama ili u promotivnim materijalima koriste se samo ako je to prethodno dogovoreno s klijentom ili ako je klijent dao dopuštenje. Prilikom objave nastojimo ukloniti ili izbjeći osobne i prepoznatljive detalje, kao što su imena, dokumenti, fotografije osoba, registarske oznake i drugi privatni predmeti.</p>
-                </div>
-
-                <div>
-                    <h3 class="font-display font-bold text-base text-black mb-2">6. Kolačići i analitički alati</h3>
-                    <p>Web stranica može koristiti tehničke kolačiće koji su nužni za rad stranice. Ako se uvedu analitički, marketinški ili drugi nenužni kolačići, korisnik će o tome biti obaviješten putem zasebne obavijesti o kolačićima i, kada je potrebno, moći će dati ili odbiti privolu.</p>
-                    <p class="mt-1">Ako se koriste alati kao što su Google Analytics, Meta Pixel, Google Maps, YouTube ili slične vanjske usluge, u ovu politiku i/ili zasebnu Cookie politiku dodaju se konkretne informacije o tim alatima.</p>
-                </div>
-
-                <div>
-                    <h3 class="font-display font-bold text-base text-black mb-2">7. Primatelji osobnih podataka</h3>
-                    <p class="mb-2">Osobni podaci mogu biti dostupni samo onima kojima su potrebni radi izvršenja usluge ili zakonskih obveza, primjerice:</p>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li>vlasniku/odgovornoj osobi poslovnog subjekta,</li>
-                        <li>računovodstvu ili knjigovodstvenom servisu,</li>
-                        <li>pružatelju web hostinga i tehničkog održavanja stranice,</li>
-                        <li>servisu za kontakt formu ili e-mail komunikaciju, ako se koristi,</li>
-                        <li>nadležnim tijelima kada postoji zakonska obveza,</li>
-                        <li>drugim pružateljima usluga samo ako je to nužno i primjereno.</li>
-                    </ul>
-                    <p class="mt-2 font-medium text-black">Osobni podaci ne prodaju se trećim osobama.</p>
-                </div>
-
-                <div>
-                    <h3 class="font-display font-bold text-base text-black mb-2">8. Prijenos podataka izvan Europskog gospodarskog prostora</h3>
-                    <p>Ako se koriste alati ili usluge pružatelja koji se nalaze izvan Europskog gospodarskog prostora, prijenos podataka obavlja se samo ako postoje odgovarajuće zaštitne mjere predviđene propisima o zaštiti podataka, primjerice standardne ugovorne klauzule ili druga odgovarajuća osnova.</p>
-                </div>
-
-                <div>
-                    <h3 class="font-display font-bold text-base text-black mb-2">9. Rokovi čuvanja podataka</h3>
-                    <p class="mb-2">Osobni podaci čuvaju se onoliko dugo koliko je potrebno za svrhu za koju su prikupljeni, odnosno koliko to zahtijevaju porezni, računovodstveni ili drugi primjenjivi propisi:</p>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li>upiti koji ne rezultiraju suradnjom: preporučeno do 12 mjeseci, osim ako postoji potreba za duljim čuvanjem,</li>
-                        <li>podaci vezani uz izvršenu uslugu i račune: prema zakonskim rokovima čuvanja poslovne dokumentacije,</li>
-                        <li>fotografije za reklamacije ili dokazivanje stanja: dok traje postupak ili dok postoji opravdan interes,</li>
-                        <li>fotografije za objavu: do povlačenja dopuštenja ili prestanka svrhe objave,</li>
-                        <li>tehnički logovi web stranice: prema postavkama hostinga i sigurnosnih alata.</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3 class="font-display font-bold text-base text-black mb-2">10. Sigurnost osobnih podataka</h3>
-                    <p>Voditelj obrade poduzima razumne tehničke i organizacijske mjere radi zaštite osobnih podataka od neovlaštenog pristupa, gubitka, uništenja, promjene ili neovlaštenog otkrivanja. Mjere mogu uključivati korištenje lozinki, ograničen pristup podacima, ažuriranje web stranice i alata, sigurnosne kopije, antivirusnu zaštitu, pažljivo rukovanje fotografijama i dokumentacijom te brisanje podataka kada više nisu potrebni.</p>
-                </div>
-
-                <div>
-                    <h3 class="font-display font-bold text-base text-black mb-2">11. Prava ispitanika</h3>
-                    <p class="mb-2">Osobe čiji se osobni podaci obrađuju imaju prava predviđena propisima o zaštiti osobnih podataka, uključujući, kada je primjenjivo:</p>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li>pravo na pristup osobnim podacima,</li>
-                        <li>pravo na ispravak netočnih ili nepotpunih podataka,</li>
-                        <li>pravo na brisanje podataka,</li>
-                        <li>pravo na ograničenje obrade,</li>
-                        <li>pravo na prigovor na obradu,</li>
-                        <li>pravo na prenosivost podataka,</li>
-                        <li>pravo na povlačenje privole ako se obrada temelji na privoli, bez utjecaja na zakonitost obrade prije povlačenja.</li>
-                    </ul>
-                    <p class="mt-2">Za ostvarivanje prava korisnik se može obratiti na e-mail: <a href="mailto:teamglobalart@gmail.com" class="text-black underline">teamglobalart@gmail.com</a>. Na zahtjev ćemo odgovoriti bez nepotrebnog odgađanja, u skladu s primjenjivim propisima. Ako korisnik smatra da su njegova prava povrijeđena, ima pravo obratiti se Agenciji za zaštitu osobnih podataka.</p>
-                </div>
-
-                <div>
-                    <h3 class="font-display font-bold text-base text-black mb-2">12. Podaci djece</h3>
-                    <p>Usluge nisu usmjerene djeci. Ne prikupljamo svjesno osobne podatke djece putem web stranice. Ako saznamo da su takvi podaci dostavljeni bez odgovarajuće osnove, poduzet ćemo razumne korake za njihovo brisanje ili ograničenje obrade.</p>
-                </div>
-
-                <div>
-                    <h3 class="font-display font-bold text-base text-black mb-2">13. Izmjene Politike privatnosti</h3>
-                    <p>Ova Politika privatnosti može se povremeno izmijeniti radi usklađivanja s promjenama poslovanja, web stranice, alata ili važećih propisa. Važeća verzija politike bit će dostupna na web stranici ili na zahtjev korisnika.</p>
-                </div>
-
-                <div>
-                    <h3 class="font-display font-bold text-base text-black mb-2">14. Kontakt za pitanja o privatnosti</h3>
-                    <div class="overflow-x-auto rounded-xl border border-borderline mt-2">
-                        <table class="w-full text-left border-collapse text-sm">
-                            <tbody>
-                                <tr class="border-b border-borderline">
-                                    <th class="py-2 px-4 bg-surface font-semibold text-black w-1/3">Naziv</th>
-                                    <td class="py-2 px-4">Global Art, obrt za usluge</td>
-                                </tr>
-                                <tr class="border-b border-borderline">
-                                    <th class="py-2 px-4 bg-surface font-semibold text-black">E-mail</th>
-                                    <td class="py-2 px-4"><a href="mailto:teamglobalart@gmail.com" class="text-black underline">teamglobalart@gmail.com</a></td>
-                                </tr>
-                                <tr class="border-b border-borderline">
-                                    <th class="py-2 px-4 bg-surface font-semibold text-black">Telefon</th>
-                                    <td class="py-2 px-4"><a href="tel:+385955235639" class="text-black underline">095 523 5639</a></td>
-                                </tr>
-                                <tr>
-                                    <th class="py-2 px-4 bg-surface font-semibold text-black">Adresa</th>
-                                    <td class="py-2 px-4">Krivaj Sunjski 6</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p class="mt-4 text-xs text-muted">
-                        U Sunji, 25.06.2026.<br>
-                        <strong class="text-black">Marko Silić</strong><br>
-                        vlasnik obrta / odgovorna osoba
-                    </p>
-                </div>
-            </div>
-
-            <!-- Podnožje modala -->
-            <div class="px-6 sm:px-8 py-4 border-t border-borderline bg-surface flex justify-end">
-                <button 
-                    type="button"
-                    onclick="closePrivacyModal(event, true)" 
-                    class="px-5 py-2.5 text-sm font-medium bg-black text-white rounded-full hover:bg-neutral-800 transition-colors"
-                >
-                    Zatvori
-                </button>
-            </div>
+  <!-- MODAL: POLITIKA PRIVATNOSTI -->
+  <div class="privacy-modal-overlay" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="privacy-modal">
+      <div class="privacy-modal-header">
+        <h2 id="privacyModalTitle">Politika privatnosti</h2>
+        <div class="privacy-modal-actions">
+          <button type="button" class="privacy-btn privacy-btn-secondary" id="openPrivacyNewWindow">Otvori u novom prozoru</button>
+          <button type="button" class="privacy-btn privacy-btn-primary" id="closePrivacyModalTop">Zatvori</button>
         </div>
+      </div>
+
+      <div class="privacy-modal-body" id="privacyContent">
+        <div class="privacy-doc-title">GLOBAL ART, OBRT ZA USLUGE</div>
+        <div class="privacy-doc-subtitle">POLITIKA PRIVATNOSTI</div>
+
+        <div class="privacy-table-wrap">
+          <table class="privacy-table">
+            <tbody>
+              <tr>
+                <th>Naziv poslovnog subjekta</th>
+                <td>Global Art, obrt za usluge</td>
+              </tr>
+              <tr>
+                <th>Sjedište / adresa</th>
+                <td>Krivaj Sunjski 6</td>
+              </tr>
+              <tr>
+                <th>OIB</th>
+                <td>18993174483</td>
+              </tr>
+              <tr>
+                <th>Kontakt e-mail</th>
+                <td><a href="mailto:teamglobalart@gmail.com">teamglobalart@gmail.com</a></td>
+              </tr>
+              <tr>
+                <th>Datum primjene</th>
+                <td>25.06.2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Ova Politika privatnosti objašnjava koje osobne podatke prikuplja i obrađuje Global Art, obrt za usluge u vezi s web stranicom, kontakt formom, komunikacijom s korisnicima, izradom ponuda, pružanjem usluga za događaje i izdavanjem računa.</p>
+
+        <h3>1. Voditelj obrade osobnih podataka</h3>
+        <p>Voditelj obrade osobnih podataka je poslovni subjekt koji pruža usluge za evente i organizaciju pod nazivom Global Art - obrt za usluge sa sjedištem na adresi Krivaj Sunjski 6, OIB: 18993174483.</p>
+        <p>Za pitanja vezana uz zaštitu osobnih podataka možete se obratiti putem e-maila: <a href="mailto:teamglobalart@gmail.com">teamglobalart@gmail.com</a> ili pisanim putem na adresu sjedišta.</p>
+
+        <h3>2. Koje osobne podatke prikupljamo</h3>
+        <p>Ovisno o načinu komunikacije i vrsti usluge, možemo obrađivati sljedeće kategorije osobnih podataka:</p>
+        <ul>
+          <li>ime i prezime ili naziv naručitelja usluge,</li>
+          <li>e-mail adresa, broj telefona i drugi kontakt podaci,</li>
+          <li>adresa prostora na kojem se usluga obavlja, ako je potrebna za izvršenje usluge,</li>
+          <li>podaci iz poruke ili upita koji nam korisnik dobrovoljno dostavi,</li>
+          <li>podaci potrebni za izradu ponude, narudžbu, izvršenje usluge i izdavanje računa,</li>
+          <li>fotografije prostora prije i/ili poslije eventa samo kada je to dogovoreno ili potrebno za dokazivanje stanja, reklamaciju, ponudu ili uz dopuštenje korisnika za objavu,</li>
+          <li>tehnički podaci o korištenju web stranice, ako se koriste kolačići ili analitički alati.</li>
+        </ul>
+
+        <h3>3. Svrhe i pravne osnove obrade</h3>
+        <p>Osobne podatke obrađujemo samo kada za to postoji odgovarajuća svrha i pravna osnova. Najčešće svrhe obrade prikazane su u tablici u nastavku.</p>
+
+        <div class="privacy-table-wrap">
+          <table class="privacy-table">
+            <thead>
+              <tr>
+                <th>Svrha obrade</th>
+                <th>Primjeri podataka</th>
+                <th>Pravna osnova</th>
+                <th>Rok čuvanja</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Odgovaranje na upite i kontakt formu</td>
+                <td>ime, kontakt podaci, sadržaj upita</td>
+                <td>radnje prije sklapanja ugovora / legitimni interes</td>
+                <td>do završetka komunikacije, a najdulje 12 mjeseci ako ne dođe do suradnje</td>
+              </tr>
+              <tr>
+                <td>Izrada ponude i dogovor termina</td>
+                <td>kontakt podaci, adresa lokacije, vrsta usluge</td>
+                <td>radnje prije sklapanja ugovora / izvršenje ugovora</td>
+                <td>do isteka poslovne potrebe ili zakonskih rokova</td>
+              </tr>
+              <tr>
+                <td>Pružanje usluge</td>
+                <td>kontakt, adresa prostora, napomene o prostoru</td>
+                <td>izvršenje ugovora</td>
+                <td>za vrijeme pružanja usluge i prema zakonskim rokovima</td>
+              </tr>
+              <tr>
+                <td>Izdavanje računa i knjigovodstvo</td>
+                <td>podaci na računu, način plaćanja</td>
+                <td>pravna obveza</td>
+                <td>sukladno računovodstvenim i poreznim propisima</td>
+              </tr>
+              <tr>
+                <td>Rješavanje reklamacija i zaštita prava</td>
+                <td>komunikacija, fotografije, dokumentacija</td>
+                <td>legitimni interes / pravna obveza</td>
+                <td>dok traje postupak i prema zastarnim rokovima</td>
+              </tr>
+              <tr>
+                <td>Objava fotografija prije/poslije</td>
+                <td>fotografije prostora, bez nepotrebnih osobnih detalja</td>
+                <td>privola ili dogovor s klijentom</td>
+                <td>do povlačenja privole ili prestanka svrhe</td>
+              </tr>
+              <tr>
+                <td>Sigurnost web stranice</td>
+                <td>IP adresa, tehnički logovi</td>
+                <td>legitimni interes</td>
+                <td>kratko, prema postavkama hostinga i sigurnosnih alata</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4. Kontakt forma i komunikacija</h3>
+        <p>Kada korisnik ispuni kontakt formu, pošalje e-mail, WhatsApp poruku ili nas kontaktira telefonom, dostavljene podatke koristimo kako bismo odgovorili na upit, pripremili ponudu, dogovorili termin ili pružili traženu uslugu.</p>
+        <p>Korisnik ne treba slati osjetljive osobne podatke koji nisu potrebni za upit ili pružanje usluge. Ako takvi podaci budu dostavljeni bez potrebe, obrađivat će se samo u mjeri nužnoj za odgovor ili zaštitu prava i interesa stranaka.</p>
+
+        <h3>5. Fotografije prije i tijekom eventa</h3>
+        <p>U određenim slučajevima mogu se napraviti fotografije prostora prije i tijekom eventa radi izrade ponude, evidencije stanja, rješavanja reklamacije, zaštite od neutemeljenih zahtjeva ili prikaza rezultata rada.</p>
+        <p>Fotografije za javnu objavu na web stranici, društvenim mrežama ili u promotivnim materijalima koriste se samo ako je to prethodno dogovoreno s klijentom ili ako je klijent dao dopuštenje. Prilikom objave nastojimo ukloniti ili izbjeći osobne i prepoznatljive detalje, kao što su imena, dokumenti, fotografije osoba, registarske oznake i drugi privatni predmeti.</p>
+
+        <h3>6. Kolačići i analitički alati</h3>
+        <p>Web stranica može koristiti tehničke kolačiće koji su nužni za rad stranice. Ako se uvedu analitički, marketinški ili drugi nenužni kolačići, korisnik će o tome biti obaviješten putem zasebne obavijesti o kolačićima i, kada je potrebno, moći će dati ili odbiti privolu.</p>
+        <p>Ako se koriste alati kao što su Google Analytics, Meta Pixel, Google Maps, YouTube ili slične vanjske usluge, potrebno je u ovu politiku i/ili zasebnu Cookie politiku dodati konkretne informacije o tim alatima.</p>
+
+        <h3>7. Primatelji osobnih podataka</h3>
+        <p>Osobni podaci mogu biti dostupni samo onima kojima su potrebni radi izvršenja usluge ili zakonskih obveza, primjerice:</p>
+        <ul>
+          <li>vlasniku/odgovornoj osobi poslovnog subjekta,</li>
+          <li>računovodstvu ili knjigovodstvenom servisu,</li>
+          <li>pružatelju web hostinga i tehničkog održavanja stranice,</li>
+          <li>servisu za kontakt formu ili e-mail komunikaciju, ako se koristi,</li>
+          <li>nadležnim tijelima kada postoji zakonska obveza,</li>
+          <li>drugim pružateljima usluga samo ako je to nužno i primjereno.</li>
+        </ul>
+        <p>Osobni podaci ne prodaju se trećim osobama.</p>
+
+        <h3>8. Prijenos podataka izvan Europskog gospodarskog prostora</h3>
+        <p>Ako se koriste alati ili usluge pružatelja koji se nalaze izvan Europskog gospodarskog prostora, prijenos podataka obavlja se samo ako postoje odgovarajuće zaštitne mjere predviđene propisima o zaštiti podataka, primjerice standardne ugovorne klauzule ili druga odgovarajuća osnova.</p>
+        <p>Prije objave ove politike potrebno je provjeriti koristi li web stranica vanjske alate koji mogu uključivati takav prijenos podataka.</p>
+
+        <h3>9. Rokovi čuvanja podataka</h3>
+        <p>Osobni podaci čuvaju se onoliko dugo koliko je potrebno za svrhu za koju su prikupljeni, odnosno koliko to zahtijevaju porezni, računovodstveni ili drugi primjenjivi propisi.</p>
+        <ul>
+          <li>upiti koji ne rezultiraju suradnjom: preporučeno do 12 mjeseci, osim ako postoji potreba za duljim čuvanjem,</li>
+          <li>podaci vezani uz izvršenu uslugu i račune: prema zakonskim rokovima čuvanja poslovne dokumentacije,</li>
+          <li>fotografije za reklamacije ili dokazivanje stanja: dok traje postupak ili dok postoji opravdan interes,</li>
+          <li>fotografije za objavu: do povlačenja dopuštenja ili prestanka svrhe objave,</li>
+          <li>tehnički logovi web stranice: prema postavkama hostinga i sigurnosnih alata.</li>
+        </ul>
+
+        <h3>10. Sigurnost osobnih podataka</h3>
+        <p>Voditelj obrade poduzima razumne tehničke i organizacijske mjere radi zaštite osobnih podataka od neovlaštenog pristupa, gubitka, uništenja, promjene ili neovlaštenog otkrivanja.</p>
+        <p>Mjere mogu uključivati korištenje lozinki, ograničen pristup podacima, ažuriranje web stranice i alata, sigurnosne kopije, antivirusnu zaštitu, pažljivo rukovanje fotografijama i dokumentacijom te brisanje podataka kada više nisu potrebni.</p>
+
+        <h3>11. Prava ispitanika</h3>
+        <p>Osobe čiji se osobni podaci obrađuju imaju prava predviđena propisima o zaštiti osobnih podataka, uključujući, kada je primjenjivo:</p>
+        <ul>
+          <li>pravo na pristup osobnim podacima,</li>
+          <li>pravo na ispravak netočnih ili nepotpunih podataka,</li>
+          <li>pravo na brisanje podataka,</li>
+          <li>pravo na ograničenje obrade,</li>
+          <li>pravo na prigovor na obradu,</li>
+          <li>pravo na prenosivost podataka,</li>
+          <li>pravo na povlačenje privole ako se obrada temelji na privoli, bez utjecaja na zakonitost obrade prije povlačenja.</li>
+        </ul>
+        <p>Za ostvarivanje prava korisnik se može obratiti na e-mail: <a href="mailto:teamglobalart@gmail.com">teamglobalart@gmail.com</a>. Na zahtjev ćemo odgovoriti bez nepotrebnog odgađanja, u skladu s primjenjivim propisima.</p>
+        <p>Ako korisnik smatra da su njegova prava povrijeđena, ima pravo obratiti se Agenciji za zaštitu osobnih podataka.</p>
+
+        <h3>12. Podaci djece</h3>
+        <p>Usluge nisu usmjerene djeci. Ne prikupljamo svjesno osobne podatke djece putem web stranice. Ako saznamo da su takvi podaci dostavljeni bez odgovarajuće osnove, poduzet ćemo razumne korake za njihovo brisanje ili ograničenje obrade.</p>
+
+        <h3>13. Izmjene Politike privatnosti</h3>
+        <p>Ova Politika privatnosti može se povremeno izmijeniti radi usklađivanja s promjenama poslovanja, web stranice, alata ili važećih propisa. Važeća verzija politike bit će dostupna na web stranici ili na zahtjev korisnika.</p>
+
+        <h3>14. Kontakt za pitanja o privatnosti</h3>
+        <p>Za sva pitanja vezana uz ovu Politiku privatnosti i obradu osobnih podataka možete se obratiti putem sljedećih kontakata:</p>
+
+        <div class="privacy-table-wrap">
+          <table class="privacy-table">
+            <tbody>
+              <tr>
+                <th>Naziv</th>
+                <td>Global Art, obrt za usluge</td>
+              </tr>
+              <tr>
+                <th>E-mail</th>
+                <td><a href="mailto:teamglobalart@gmail.com">teamglobalart@gmail.com</a></td>
+              </tr>
+              <tr>
+                <th>Telefon</th>
+                <td><a href="tel:+385955235639">0955235639</a></td>
+              </tr>
+              <tr>
+                <th>Adresa</th>
+                <td>Krivaj Sunjski 6</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="privacy-signature">
+          <p>U Sunji, 25.06.2026.</p>
+          <p style="margin-top: 18px;">Marko Silić</p>
+          <div class="privacy-signature-line">__________________________________</div>
+          <p>vlasnik obrta / odgovorna osoba</p>
+        </div>
+      </div>
+
+      <div class="privacy-modal-footer">
+        <button type="button" class="privacy-btn privacy-btn-secondary" id="openPrivacyNewWindowBottom">Otvori u novom prozoru</button>
+        <button type="button" class="privacy-btn privacy-btn-primary" id="closePrivacyModalBottom">Zatvori</button>
+      </div>
     </div>
+  </div>
 
-    <!-- JavaScript -->
-    <script>
-        // Inicijalizacija Lucide ikona
-        lucide.createIcons();
+  <script>
+    (function () {
+      /* =========================================
+         1. MOBILNI IZBORNIK
+         ========================================= */
+      const menuToggle = document.getElementById('menuToggle');
+      const navMenu = document.getElementById('navMenu');
 
-        // Mobilni izbornik
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+      if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => {
+          const isOpen = navMenu.classList.toggle('open');
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
         });
 
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
+        navMenu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            navMenu.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      /* =========================================
+         2. REVEAL ANIMACIJE PRI SKROLANJU
+         ========================================= */
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
             });
+          },
+          { threshold: 0.12 }
+        );
+        revealItems.forEach((el) => observer.observe(el));
+      } else {
+        revealItems.forEach((el) => el.classList.add('visible'));
+      }
+
+      /* =========================================
+         3. POUZDAN FALLBACK ZA SVE SLIKE
+         ========================================= */
+      document.querySelectorAll('img[data-fallback]').forEach((img) => {
+        const applyFallback = () => {
+          if (img.dataset.fallbackApplied) return;
+          img.dataset.fallbackApplied = 'true';
+          const text = encodeURIComponent(img.dataset.fallback || 'Global Art');
+          img.src = `https://placehold.co/900x560/151518/C9A96E?text=${text}`;
+        };
+        img.addEventListener('error', applyFallback);
+        if (img.complete && img.naturalWidth === 0) {
+          applyFallback();
+        }
+      });
+
+      /* =========================================
+         4. HERO CANVAS — ZLATNE BOKEH ČESTICE
+         ========================================= */
+      const canvas = document.getElementById('heroCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let width = 0;
+        let height = 0;
+
+        function resizeCanvas() {
+          width = canvas.width = canvas.offsetWidth;
+          height = canvas.height = canvas.offsetHeight;
+        }
+
+        function createParticles() {
+          particles = [];
+          const count = Math.min(48, Math.floor((width * height) / 28000));
+          for (let i = 0; i < count; i++) {
+            particles.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              r: Math.random() * 2.6 + 0.8,
+              vx: (Math.random() - 0.5) * 0.28,
+              vy: -Math.random() * 0.35 - 0.08,
+              alpha: Math.random() * 0.5 + 0.15,
+              pulse: Math.random() * Math.PI * 2
+            });
+          }
+        }
+
+        function drawParticles() {
+          ctx.clearRect(0, 0, width, height);
+          particles.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.pulse += 0.015;
+
+            if (p.y < -10) {
+              p.y = height + 10;
+              p.x = Math.random() * width;
+            }
+            if (p.x < -10) p.x = width + 10;
+            if (p.x > width + 10) p.x = -10;
+
+            const currentAlpha = Math.max(0.08, p.alpha + Math.sin(p.pulse) * 0.14);
+            const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.5);
+            grad.addColorStop(0, `rgba(223, 196, 146, ${currentAlpha})`);
+            grad.addColorStop(1, 'rgba(201, 169, 110, 0)');
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * 3.5, 0, Math.PI * 2);
+            ctx.fillStyle = grad;
+            ctx.fill();
+          });
+          requestAnimationFrame(drawParticles);
+        }
+
+        window.addEventListener('resize', () => {
+          resizeCanvas();
+          createParticles();
         });
 
-        // Lightbox galerija
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-        const lightboxTitle = document.getElementById('lightbox-title');
-        const lightboxDesc = document.getElementById('lightbox-desc');
+        resizeCanvas();
+        createParticles();
+        drawParticles();
+      }
 
-        function openLightbox(src, title, desc) {
-            lightboxImg.src = src;
-            lightboxImg.alt = title;
-            lightboxTitle.textContent = title;
-            lightboxDesc.textContent = desc;
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
+      /* =========================================
+         5. MODAL: POLITIKA PRIVATNOSTI
+         ========================================= */
+      const privacyModal = document.getElementById('privacyModal');
+      const openPrivacyBtn = document.getElementById('openPrivacyModal');
+      const closePrivacyTop = document.getElementById('closePrivacyModalTop');
+      const closePrivacyBottom = document.getElementById('closePrivacyModalBottom');
+      const openNewWinTop = document.getElementById('openPrivacyNewWindow');
+      const openNewWinBottom = document.getElementById('openPrivacyNewWindowBottom');
+      const privacyContent = document.getElementById('privacyContent');
 
-        function closeLightbox(event, force = false) {
-            if (force || event.target === lightbox) {
-                lightbox.classList.remove('active');
-                document.body.style.overflow = '';
-            }
-        }
+      function openPrivacy() {
+        if (!privacyModal) return;
+        privacyModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
 
-        // Politika privatnosti modal
-        const privacyModal = document.getElementById('privacy-modal');
+      function closePrivacy() {
+        if (!privacyModal) return;
+        privacyModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
 
-        function openPrivacyModal() {
-            privacyModal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
+      function openPrivacyInNewWindow() {
+        if (!privacyContent) return;
+        const win = window.open('', '_blank', 'width=900,height=780,scrollbars=yes,resizable=yes');
+        if (!win) return;
+        win.document.open();
+        win.document.write(
+          '<!DOCTYPE html><html lang="hr"><head><meta charset="UTF-8" />' +
+          '<meta name="viewport" content="width=device-width, initial-scale=1.0" />' +
+          '<title>Politika privatnosti — Global Art, obrt za usluge</title>' +
+          '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />' +
+          '<style>' +
+          'body{background:#0B0B0C;color:#A6A096;font-family:Inter,sans-serif;font-weight:300;line-height:1.72;max-width:900px;margin:0 auto;padding:40px 24px;}' +
+          'h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.45rem;color:#DFC492;margin-top:28px;margin-bottom:10px;border-bottom:1px solid rgba(201,169,110,0.22);padding-bottom:6px;}' +
+          '.privacy-doc-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.6rem;color:#F5F2EB;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px;}' +
+          '.privacy-doc-subtitle{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;color:#DFC492;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:22px;}' +
+          'a{color:#DFC492;text-decoration:none;}' +
+          '.privacy-table-wrap{overflow-x:auto;margin:16px 0 22px;border:1px solid rgba(201,169,110,0.22);border-radius:10px;}' +
+          '.privacy-table{width:100%;border-collapse:collapse;background:#141417;}' +
+          '.privacy-table th,.privacy-table td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(201,169,110,0.22);vertical-align:top;font-size:0.9rem;}' +
+          '.privacy-table th{color:#DFC492;font-weight:500;background:#1A1916;}' +
+          '.privacy-table tr:last-child td{border-bottom:none;}' +
+          '.privacy-signature{margin-top:32px;padding-top:20px;border-top:1px solid rgba(201,169,110,0.22);color:#F5F2EB;}' +
+          '.privacy-signature-line{color:#C9A96E;margin:14px 0 6px;}' +
+          '</style></head><body>' +
+          privacyContent.innerHTML +
+          '</body></html>'
+        );
+        win.document.close();
+      }
 
-        function closePrivacyModal(event, force = false) {
-            if (force || event.target === privacyModal) {
-                privacyModal.classList.remove('active');
-                document.body.style.overflow = '';
-            }
-        }
+      if (openPrivacyBtn) openPrivacyBtn.addEventListener('click', openPrivacy);
+      if (closePrivacyTop) closePrivacyTop.addEventListener('click', closePrivacy);
+      if (closePrivacyBottom) closePrivacyBottom.addEventListener('click', closePrivacy);
+      if (openNewWinTop) openNewWinTop.addEventListener('click', openPrivacyInNewWindow);
+      if (openNewWinBottom) openNewWinBottom.addEventListener('click', openPrivacyInNewWindow);
 
-        // Zatvaranje na tipku Escape
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                if (lightbox.classList.contains('active')) {
-                    lightbox.classList.remove('active');
-                    document.body.style.overflow = '';
-                }
-                if (privacyModal.classList.contains('active')) {
-                    privacyModal.classList.remove('active');
-                    document.body.style.overflow = '';
-                }
-            }
+      if (privacyModal) {
+        privacyModal.addEventListener('click', (e) => {
+          if (e.target === privacyModal) closePrivacy();
         });
-    </script>
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && privacyModal && privacyModal.classList.contains('open')) {
+          closePrivacy();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
